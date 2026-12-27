@@ -1,10 +1,11 @@
 import os
+import signal
 import sys
 import time
-import signal
+
 import psutil
-from watchdog.observers import Observer
 from watchdog.events import FileSystemEventHandler
+from watchdog.observers import Observer
 
 # Standard paths for Chrome/Chromium cookies database on Linux
 CHROME_PATHS = [
@@ -34,14 +35,14 @@ def scan_and_kill_rogue_processes():
 
             for f in proc.open_files():
                 if os.path.abspath(f.path) == EXACT_TARGET_PATH:
-                    print(f"\n[ALERT] Unauthorized infostealer read detected on Linux!")
+                    print("\n[ALERT] Unauthorized infostealer read detected on Linux!")
                     print(f" -> Process: {proc.info['name']} (PID: {pid})")
                     print(f" -> Target:  {f.path}")
-                    print(f" -> Action:  Sending SIGKILL to rogue process...")
+                    print(" -> Action:  Sending SIGKILL to rogue process...")
                     
                     os.kill(pid, signal.SIGKILL)
                     
-                    print(f" -> Status:  Process terminated successfully.\n")
+                    print(" -> Status:  Process terminated successfully.\n")
                     break
 
         except (psutil.NoSuchProcess, psutil.AccessDenied, psutil.ZombieProcess):

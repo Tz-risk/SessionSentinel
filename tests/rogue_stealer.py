@@ -1,6 +1,6 @@
 import os
-import time
 import platform
+import time
 
 print("[*] Mock Infostealer PoC starting...")
 
@@ -21,5 +21,5 @@ except FileNotFoundError:
     print("[-] Target database not found. Is Chrome installed?")
 except PermissionError:
     print("[-] Access denied.")
-except Exception as e:
+except OSError as e:
     print(f"[-] Error: {e}")
